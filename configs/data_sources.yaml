@@ -1,0 +1,74 @@
+schema_version: 1
+datasets:
+  coco:
+    version: "COCO-2014"
+    official_source: "https://cocodataset.org/#download"
+    auto_download: true
+    requires_terms_acceptance: true
+    terms: "The official Terms of Use license annotations under CC BY 4.0. The COCO Consortium does not own image copyrights; image use must follow Flickr Terms of Use and users accept responsibility. The official download page says downloading constitutes agreement to the Terms of Use. No archive SHA-256 is published there."
+    archives:
+      - name: train2014.zip
+        url: "https://s3.amazonaws.com/images.cocodataset.org/zips/train2014.zip"
+        format: zip
+        sha256: null
+        max_download_bytes: 20000000000
+        max_uncompressed_bytes: 30000000000
+        max_files: 100000
+      - name: annotations_trainval2014.zip
+        url: "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2014.zip"
+        format: zip
+        sha256: null
+        max_download_bytes: 1000000000
+        max_uncompressed_bytes: 2000000000
+        max_files: 10000
+    expected_paths:
+      - "train2014/"
+      - "annotations/instances_train2014.json"
+    guidance: "Official COCO 2014 train images and train/validation annotations. Check the official Terms of Use before downloading."
+  hpatches:
+    version: "HPatches-full-sequences"
+    official_source: "https://github.com/hpatches/hpatches-dataset"
+    auto_download: true
+    requires_terms_acceptance: false
+    terms: "The official dataset README links the full-sequence archive and requests citation of original sources, but does not state a blanket license for all photographs. This helper downloads files locally; review source attributions and applicable rights before use or redistribution."
+    archives:
+      - name: hpatches-sequences-release.zip
+        url: "https://huggingface.co/datasets/vbalnt/hpatches/resolve/main/hpatches-sequences-release.zip"
+        format: zip
+        sha256: null
+        max_download_bytes: 3000000000
+        max_uncompressed_bytes: 8000000000
+        max_files: 20000
+    expected_paths:
+      - "v_calder/1.ppm"
+      - "i_steps/1.ppm"
+    guidance: "The official HPatches repository links this full image sequence archive and requests citation of original sources. Its README does not state a license for all source photographs. Review the linked source attributions and applicable rights before use. The archive is not the patch-only release."
+  megadepth:
+    version: "MegaDepth-v1"
+    official_source: "https://cvg-data.inf.ethz.ch/megadepth/megadepth1500.zip"
+    auto_download: true
+    requires_terms_acceptance: false
+    terms: "The ETH CVG-hosted MegaDepth-1500 evaluation subset includes source photographs with their own terms. Cornell's MegaDepth page identifies depth/SfM material as CC BY 4.0. Review source-image terms before use. The archive host does not publish a SHA-256 checksum."
+    archives:
+      - name: megadepth1500.zip
+        url: "https://cvg-data.inf.ethz.ch/megadepth/megadepth1500.zip"
+        format: zip
+        sha256: null
+        max_download_bytes: 3000000000
+        max_uncompressed_bytes: 12000000000
+        max_files: 10000
+    expected_paths:
+      - "images/"
+      - "pairs.txt"
+      - "views.txt"
+    guidance: "ETH CVG hosts the MegaDepth-1500 evaluation archive. The image photographs retain their own source terms. No archive SHA-256 is published by the host."
+  scannet:
+    version: "ScanNet-v2"
+    official_source: "https://www.scan-net.org/ScanNet/"
+    auto_download: false
+    requires_terms_acceptance: true
+    terms: "The official ScanNet page requires a signed Terms of Use agreement sent from an institutional email address. Download only after the agreement is accepted; the data is not licensed under the code's MIT license."
+    archives: []
+    expected_paths:
+      - "scene0000_00/scene0000_00.sens"
+    guidance: "Apply through the official ScanNet terms process listed at https://github.com/ScanNet/ScanNet#scannet-data. The standard dataset stores raw scene folders such as scene0000_00 with sensor data, poses, reconstructions, and metadata."

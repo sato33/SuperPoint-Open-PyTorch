@@ -1,0 +1,202 @@
+schema_version: 1
+recipe_id: superpoint_coco_full_image_stage3_f010_v1
+stage: stage3_superpoint
+profile: formal
+seed: 0
+device: cuda_explicit
+precision: fp32
+initialization:
+  kind: verified_stage2_selected_checkpoint
+  selection_chain: six_artifact_stage2_chain_v1
+  same_parent_for_teacher_and_initialization: true
+  descriptor_head: seeded_constructor_preserved
+  optimizer_state: fresh_adam
+model:
+  type: superpoint
+  channels: [64, 64, 128, 128, 256]
+  descriptor_dim: 256
+data:
+  dataset_id: coco_stage3_full_image_v1
+  metadata_manifest: configs/cohorts/coco_stage3_fixed_cohorts_v1.json
+  metadata_sha256: e4020cd770ad1b3c3a01d31f90fb0e4c8d40ab9c7f17489bf2fef3c0fd48fde9
+  metadata_rows: configs/cohorts/coco_stage3_full_image_v1.csv.gz
+  metadata_rows_sha256: 7be32d7e955eacdff04880ee3d5d5db24527c41a230c67684f29367076f87542
+  image_root: data/coco/train2014
+  teacher_root: data/pseudo_labels/stage3/<explicit-teacher-id>
+  input_hw: [240, 320]
+  train_images: 81927
+  monitor_images: 191
+  total_eligible_images: 82118
+  adaptive_crop:
+    kind: adaptive_crop_k_v1
+    formula: min(136, source_height // 3, source_width // 4)
+    minimum_k: 80
+  sampling:
+    kind: epoch_permutation_logical_draw_v1
+    seed_sequence: [seed, epoch]
+    sample_rng: SeedSequence_seed_draw_split_v1
+    workers: 8
+    prefetch_factor: 2
+    pin_memory: true
+    persistent_workers: false
+    drop_last: true
+    batch_size_pairs: 32
+    total_pair_draws: 3200000
+    total_views: 6400000
+    worker_prefetch_is_not_consumption: true
+    worker_randomness: per_logical_draw_seed_sequence_v1
+  photometric:
+    enable: true
+    random_order: true
+    order_after_geometry: true
+    view_rng_seed_sequence: [seed, draw, 0]
+    initial_rng_consumption: consume_one_int64_before_photometric
+    view_order: [view1, view0]
+    primitives: [random_brightness, random_contrast, additive_speckle_noise, additive_gaussian_noise, additive_shade, motion_blur]
+    params:
+      random_brightness: {max_abs_change: 50}
+      random_contrast: {strength_range: [0.5, 1.5]}
+      additive_gaussian_noise: {stddev_range: [0, 10]}
+      additive_speckle_noise: {prob_range: [0, 0.0035]}
+      additive_shade: {transparency_range: [-0.5, 0.5], kernel_size_range: [100, 150]}
+      motion_blur: {max_kernel_size: 3}
+  geometry:
+    variant: adaptive_crop_glue_c_shared_translation_v1
+    output_hw: [240, 320]
+    difficulty: 0.7
+    legacy_pair_fraction: 0.0
+    shared_translation_fraction: 0.2
+    antialiasing: strided_pyramid_v1
+    valid_border_margin: 3
+    absolute_homography_dtype: float64
+    loss_relative_homography_dtype: float32
+    relative_homography_source: G1_times_inverse_G0_in_float64_before_common_translation
+    model_forward_order: [view0, view1]
+    detector_target:
+      retain_partial: true
+      border_px: 8
+      apply_border_before_cell_winner: true
+      cell_winner: maximum_float64_compared_fp32_score_stable_first_input_tie
+      fixed_score_floor: null
+teacher:
+  protocol: full_image_ha100_tile240_stride176_256_v1
+  tile_hw: [240, 320]
+  stride_hw: [176, 256]
+  overlap_px: 64
+  observations: 100
+  transform_sequence: identity_then_99_ordered_homographies
+  valid_border_margin: 3
+  cuda_inference_autocast: float16
+  cpu_fixture_dtype: float32
+  score_and_aggregation_dtype: float32
+  local_nms: 4
+  global_nms: 4
+  top_k: 0
+  candidate_floor: 0.0001
+  inference_microbatch: 32
+  tile_batch_size: 8
+  precision: fp16_autocast_cuda_fp32_aggregation
+  memory_format: channels_last
+  torch_compile: true
+  gpu_geometry: true
+  adaptation:
+    num: 100
+    valid_border_margin: 3
+    filter_counts: 0
+    homographies:
+      translation: true
+      rotation: true
+      scaling: true
+      perspective: true
+      scaling_amplitude: 0.2
+      perspective_amplitude_x: 0.2
+      perspective_amplitude_y: 0.2
+      patch_ratio: 0.85
+      max_angle: 3.141592653589793
+      allow_artifacts: true
+  generation_calibration:
+    target_points_per_image: 775.3671875
+    calibration_images: 128
+    calibration_tolerance: 0.02
+    comparison_images: 384
+    comparison_tolerance: 0.10
+    comparison_reference_points_per_image: 789.2552083333334
+    search: 24_step_geometric
+    selection_tie_break: higher_threshold
+    reference_path: configs/references/stage3_teacher_quality_references_v1.json
+  retain_calibration:
+    target_positive_cells_per_view: 105.9047619047619
+    comparison_reference_positive_cells_per_view: 111.07460732984293
+    target_reference_status: resolved_phase10b1_owner_confirmed
+    target_source_protocol: phase10b1_pilot_completion_gate_v1
+    target_reference_path: configs/references/stage3_teacher_quality_references_v1.json
+    calibration_cohort_images: 128
+    calibration_eligible_images: 126
+    calibration_views: 252
+    calibration_tolerance: 0.02
+    comparison_cohort_images: 384
+    comparison_eligible_images: 382
+    comparison_views: 764
+    comparison_tolerance: 0.10
+    quantile_candidates: 513
+    extra_candidate: 0.08
+    comparison_rule: float64(stored_float32_score)>=threshold
+    training_fixed_floor: null
+  quality_gates:
+    protocol: phase10b1_pilot_completion_gate_v1
+    gate_count: 13
+    fixed_reference_path: configs/references/stage3_teacher_quality_references_v1.json
+loss:
+  detector: full_hard_ce_65_v1
+  detector_classes: 65
+  detector_cell_weighting: none
+  detector_supervision_mask: all_1200_cells_per_view
+  descriptor: L0
+  descriptor_positive_mask: float64_four_candidate_radius7p5_center3p5_v1
+  descriptor_center_px: 3.5
+  descriptor_radius_px: 7.5
+  descriptor_positive_weight: 0.05
+  descriptor_negative_margin: 0.2
+  descriptor_normalization_order: [channel_l2, full_dot, relu, row_l2, column_l2]
+  descriptor_eps: 1.0e-6
+  descriptor_common_mask: V1_and_warpNN_V0_Hrel_all_64_pixels_per_target_cell
+  descriptor_source_rows: all_1200
+  descriptor_reduction: sum_pairs_div_max_1_1200_times_valid_target_cells
+  descriptor_lambda: 20000.0
+optimizer:
+  type: Adam
+  learning_rate: 0.0004
+  minimum_learning_rate: 0.00004
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.0
+  amsgrad: false
+  scheduler: late_cosine_after_70000
+  flat_updates: 70000
+  target_updates: 100000
+  batch_size: 32
+  total_pair_draws: 3200000
+runtime:
+  threads: 1
+  layout: contiguous_nchw
+  precision: fp32_no_autocast
+  tf32: inherited_default_in_frozen_trainer
+  cudnn_benchmark: false
+  cudnn_deterministic: true
+  deterministic_algorithms: true
+  validation_during_training: false
+  monitor: separate_post_training_monitor_only
+  checkpoint_interval: 1000
+  checkpoint_update_0: true
+  checkpoint_update_100000: true
+  scheduler_lr_applied_before_optimizer_step: true
+  model_forward_order: [view0, view1]
+  batchnorm_updates_per_optimizer_update: 2
+artifact_policy:
+  formal_requires_verified_stage2_selection: true
+  formal_requires_generation_receipt: true
+  formal_requires_retain_receipt: true
+  formal_requires_all_13_gates_pass: true
+  formal_requires_complete_teacher_manifest: true
+  latest_or_best_fallback: false
+  custom_and_fixture_are_nonformal: true

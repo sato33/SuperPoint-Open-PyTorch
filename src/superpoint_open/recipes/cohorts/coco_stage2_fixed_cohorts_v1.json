@@ -1,0 +1,98 @@
+{
+  "attribution": "COCO Consortium annotations/metadata, CC BY 4.0; source images retain Flickr/source-specific terms. No image content is included.",
+  "calibration_geometry": {
+    "ha_homography_config": {
+      "allow_artifacts": true,
+      "max_angle": 3.141592653589793,
+      "patch_ratio": 0.85,
+      "perspective": true,
+      "perspective_amplitude_x": 0.2,
+      "perspective_amplitude_y": 0.2,
+      "rotation": true,
+      "scaling": true,
+      "scaling_amplitude": 0.2,
+      "translation": true
+    },
+    "homography_seed_rule": "frozen per-image seed from the Phase 8B.1 cached HA transform table; each row records the exact seed and generated-sequence SHA256",
+    "identity_observation": true,
+    "identity_order": "identity first, then 99 ordered homographies",
+    "input_hw": [
+      240,
+      320
+    ],
+    "observations": 100,
+    "profile": "phase8b1_single_image_ha_v1",
+    "sampled_transform_count": 99,
+    "locked_cohort_source": "Phase 8B.1 validation (clean view), used by Phase 8B.2.3 teacher calibration; distinct from Phase 8B.6 validation",
+    "source_cohort_csv_sha256": "ae8500c53324ed46da173397751ceb14c56b39854c61b4163ef3ed447e9afa80",
+    "source_homographies_npz_sha256": "9930087ed07d56741d4b1c1ac024972ad9e19b3dc01e4b8086706f37364ba916"
+  },
+  "cohort_id": "coco_stage2_fixed_cohorts_v1",
+  "dataset": "COCO train2014",
+  "fixed_cohorts": {
+    "main": {
+      "count": 2000,
+      "file": "configs/cohorts/coco_stage2_main_v1.csv",
+      "id_order_sha256": "cd9dd799289211d04c48076b56527d60e3cb8a5550f5957014b931c097153d15",
+      "sha256": "655b2ca5a27acf95aa51187292fd605dca7bc1d4722c0859be0946c11f2eeccd"
+    },
+    "trajectory": {
+      "count": 256,
+      "file": "configs/cohorts/coco_stage2_trajectory_v1.csv",
+      "id_order_sha256": "37a9513b71fee16dc29e4e85711361a2a7208fab6b03b25b8727d78ddfa7bf1c",
+      "sha256": "e056b9894c46e5a704c6052d8da92abce3c8c6a942f4ee40af6d5ee194bbca8f"
+    },
+    "validation": {
+      "count": 256,
+      "file": "configs/cohorts/coco_stage2_b6_validation_v1.csv",
+      "id_order_sha256": "32291e336f6c8d1411319bcd5f262a0da3b25e3536620be6c464a0921fca88b0",
+      "sha256": "c83d44c1cafa471dfdfee0d2155394b7712ab139bf74cd63ee393a939e506f2a"
+    },
+    "calibration": {
+      "count": 256,
+      "file": "configs/cohorts/coco_stage2_calibration_v1.csv",
+      "id_order_sha256": "f734f0c0fd27dc274d6c2cbfaa42cc1e25d045089146c39726af05f19c9b56bd",
+      "sha256": "da6bf4cedb97905386e05d03e1db228f407701a9d338c57f8802d8eef6a1415e"
+    }
+  },
+  "historical_reconstruction": {
+    "coco_train2014_images": 82783,
+    "cohort_non_overlap": "training is disjoint from known_eval_excluded, calibration, trajectory and main; calibration/trajectory/main follow the frozen CSV order",
+    "known_eval_union_excluded": 4959,
+    "main_2000_excluded": 2000,
+    "remaining_before_main": 77824,
+    "stage2_training_images": 75824,
+    "training_order": "Phase 8B.5 frozen training cohort prefix (30,000), then remaining eligible image IDs sorted lexicographically"
+  },
+  "known_eval_excluded": {
+    "count": 4959,
+    "file": "configs/cohorts/coco_stage2_known_eval_excluded_v1.csv",
+    "id_order_sha256": "c70c5ddf1b4ce24f59cce4bb4e87c3b773b2d9354943d05a870aec6b521675c5",
+    "sha256": "d9ca114ae260aa63437fbb8541e2c3e5d40bc11f2804bbe748d1973d2631ecab"
+  },
+  "research_reference": {
+    "eval_cohort_csv_sha256": "6d4074b67067329bf3dd22e51d885172ac7de13eb4151fb6d30ef7452da50a90",
+    "excluded_ids_csv_sha256": "31a3a2580a5826ee56ede76dd64af675792923ec16004dc38bc276d26be4b8d4",
+    "homographies_npz_sha256": "d182dcfdb39eb0192b9d41b2606db747db9d73471b01fe8021d83bf2c6719753",
+    "repository_head": "aa5889822b7aaf9252e2ffbd890790b4b8e8be6b",
+    "source_run": "runs/202612051516_phase8b6_coco_full_magicpoint",
+    "teacher_seed_table_sha256": "02b590615a654c1bb8dcb5eed2a39b55fb438672e5632c4b0252870e271d0e30",
+    "train_split_sha256": "1bc8e8d10d53bfba85af7933c29dcfd11d7b0b3f7148d38c63b4a539ab8c2e64",
+    "training_cohort_csv_sha256": "f01bea7f7b7a6116aa86a44a0c87fbb4763b5afc3683ebd96a6bae39fd9c6597"
+  },
+  "schema_version": 1,
+  "training": {
+    "count": 75824,
+    "file": "configs/cohorts/coco_stage2_train_v1.csv.gz",
+    "id_order_sha256": "fe7b00ec275733ae39ec363891e9b392b936a31bcaa7c6cf552f21cf3a8ce2ea",
+    "image_identity": "SHA256 for each image is stored beside its fixed image ID and relative path",
+    "sha256": "72b4236b8d885e3964fa20e5b0750494a430cc2981186f172875deaf4be457fa",
+    "ha_identity": "Phase 8B.6 frozen seed table, ordered image ID, seed and transform sequence SHA256"
+  },
+  "evaluation_homography": {
+    "source": "Phase 8B.6 eval matrices and eval_seed for validation/trajectory/main; Phase 8B.1 for calibration",
+    "source_sha256": "d182dcfdb39eb0192b9d41b2606db747db9d73471b01fe8021d83bf2c6719753",
+    "storage": "row-major matrix JSON roundtrips to float32; SHA256 covers 9 little-endian float32 values",
+    "generation_reference": "frozen Phase 8B.5 eval seed keyed by image ID; matrix is stored directly to avoid a runtime dependency on the research sampler"
+  }
+}

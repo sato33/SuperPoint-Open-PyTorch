@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superpoint-open-pytorch"
+version = "0.1.0"
+description = "Train and run MagicPoint keypoint detection and SuperPoint local feature matching"
+authors = [{name = "sato33"}]
+readme = "README_ja.md"
+requires-python = ">=3.10"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY.md", "licenses/*.txt"]
+dependencies = [
+    "torch>=2.9.1,<3",
+    "numpy>=2.0.2,<3",
+    "opencv-python-headless>=4.10,<5",
+    "PyYAML>=6,<7",
+]
+
+[project.urls]
+Repository = "https://github.com/sato33/SuperPoint-Open-PyTorch"
+
+[project.optional-dependencies]
+# Retain existing install targets. Their dependencies now ship by default.
+matching = []
+train = []
+evaluation = []
+dev = ["pytest>=8,<9", "build>=1", "psutil>=5"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+script-files = ["scripts/setup_data.py", "scripts/download_data.py", "scripts/prepare_scannet.py", "scripts/train_magicpoint.py", "scripts/extract_features.py", "scripts/generate_pseudo_labels.py", "scripts/select_magicpoint.py", "scripts/train_superpoint.py", "scripts/eval_hpatches.py", "scripts/eval_megadepth.py", "scripts/eval_scannet.py", "scripts/eval_detector.py", "scripts/eval_performance.py", "scripts/compare_evaluation_runs.py"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+superpoint_open = ["recipes/*.yaml", "recipes/cohorts/*", "recipes/references/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

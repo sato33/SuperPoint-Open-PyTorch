@@ -1,0 +1,109 @@
+schema_version: 1
+recipe_id: magicpoint_shapes_half_pixel_stage1_v1
+stage: stage1_magicpoint
+profile: formal
+seed: 0
+device: cpu_or_cuda_explicit
+precision: fp32
+model:
+  type: magicpoint
+  channels: [64, 64, 128, 128, 256]
+  descriptors: false
+initialization:
+  kind: scratch
+  weight: xavier_uniform
+  bias: zeros
+  rng_reset_after_model_construction: true
+data:
+  dataset_id: synthetic_shapes_half_pixel_v1
+  root: data/synthetic_shapes/stage1_half_pixel_v1
+  gt_resize_convention: half_pixel
+  train_split: training
+  validation_split: validation
+  test_split: test
+  expected_counts: {training: 66000, validation: 1320, test: 3300}
+  validation_images: 64
+  full_supervision: true
+  border_exclusion_px: 0
+  sampling:
+    kind: epoch_permutation_logical_draw_v1
+    seed_sequence: [seed, epoch]
+    sample_rng: SeedSequence_seed_draw_split_v1
+    loader_generator_seed_offset: 821
+    workers: 10
+    prefetch_factor: 2
+    persistent_workers: true
+    multiprocessing_context: spawn
+    pin_memory: true
+    timeout_seconds: 120
+  augmentation:
+    order: photometric_then_homography
+    photometric:
+      enable: true
+      random_order: true
+      primitives:
+        - random_brightness
+        - random_contrast
+        - additive_speckle_noise
+        - additive_gaussian_noise
+        - additive_shade
+        - motion_blur
+      params:
+        random_brightness: {max_abs_change: 75}
+        random_contrast: {strength_range: [0.3, 1.8]}
+        additive_speckle_noise: {prob_range: [0.0, 0.0035]}
+        additive_gaussian_noise: {stddev_range: [0, 15]}
+        additive_shade:
+          transparency_range: [-0.5, 0.8]
+          kernel_size_range: [50, 100]
+          nb_ellipses: 20
+        motion_blur: {max_kernel_size: 7}
+    homography:
+      enabled: true
+      patch_ratio: 0.8
+      perspective_amplitude_x: 0.2
+      perspective_amplitude_y: 0.2
+      scaling_amplitude: 0.2
+      max_angle: 1.57
+      allow_artifacts: true
+      translation_overflow: 0.05
+      valid_border_margin: 2
+loss:
+  kind: full_hard_ce_65_v1
+  stride: 8
+  classes: 65
+  foreground_classes: 64
+  dustbin_class: 64
+  supervise_all_cells: true
+  empty_cells: dustbin
+  collision_target: "2 * target + dustbin + 0.1 * rand_like; argmax(dim=1)"
+  score_weighting: false
+  border8: false
+optimizer:
+  type: Adam
+  learning_rate: 0.001
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.0
+  amsgrad: false
+  updates: 50000
+  batch_size: 64
+  scheduler: none
+  descriptor_loss: false
+runtime:
+  model_device: explicit
+  cuda_tf32: false
+  cudnn_tf32: false
+  validation_batch_size: 50
+  validation_interval_updates: 5000
+  log_interval_updates: 100
+  checkpoint_interval_updates: 5000
+  early_checkpoint_updates: [0, 100, 300, 1000]
+  checkpoint_schema_version: 1
+adoption:
+  rule: terminal_50000_only
+  require_formal_run: true
+  require_completed_manifest: true
+  require_update_count: 50000
+  require_checkpoint_kind: full_training_checkpoint
+  prohibit_monitor_best_and_latest_discovery: true

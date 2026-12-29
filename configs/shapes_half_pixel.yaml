@@ -1,0 +1,60 @@
+schema_version: 1
+dataset_id: synthetic_shapes_half_pixel_v1
+seed: 0
+primitives:
+  - draw_lines
+  - draw_polygon
+  - draw_multiple_polygons
+  - draw_ellipses
+  - draw_star
+  - draw_checkerboard
+  - draw_stripes
+  - draw_cube
+  - gaussian_noise
+image_size_hw: [960, 1280]
+output_size_hw: [120, 160]
+blur:
+  kind: gaussian
+  kernel_hw: [21, 21]
+  sigma: 0.0
+resize:
+  interpolation: INTER_LINEAR
+  coordinate_convention: opencv_inter_linear_pixel_center_v1
+generation:
+  base_split_sizes:
+    training: 10000
+    validation: 200
+    test: 500
+  truncate_by_primitive:
+    draw_ellipses: 0.3
+    draw_stripes: 0.2
+    gaussian_noise: 0.1
+  params:
+    generate_background:
+      min_kernel_size: 150
+      max_kernel_size: 500
+      min_rad_ratio: 0.02
+      max_rad_ratio: 0.031
+    draw_stripes:
+      transform_params: [0.1, 0.1]
+    draw_multiple_polygons:
+      kernel_boundaries: [50, 100]
+expected_split_counts:
+  training: 66000
+  validation: 1320
+  test: 3300
+ground_truth:
+  convention: half_pixel
+  coordinate_order: xy
+  formula: "p_new = (p + 0.5) * scale_xy - 0.5"
+  bounds: "finite and 0 <= x <= W-1, 0 <= y <= H-1 before rounding"
+  rounding: numpy_rint_ties_to_even
+  out_of_bounds: exclude_without_clamping
+  pixel_duplicates: collapse_only_when_rasterized
+  cell_conflicts: resolve_with_full_hard_ce_random_tie_break
+output:
+  relative_path: data/synthetic_shapes/stage1_half_pixel_v1
+  grayscale: true
+  image_extension: .png
+  labels_extension: .npz
+  manifest_schema_version: 1

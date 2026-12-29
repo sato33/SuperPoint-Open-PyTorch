@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "cohort_id": "coco_stage3_full_image_v1",
+  "dataset": "COCO train2014",
+  "source_policy": "Track only public cohort metadata (IDs, input hashes, decoded dimensions, fixed split and locked pilot metadata); do not include images, label cache or historical full manifests.",
+  "eligibility": {
+    "kind": "adaptive_crop_k_v1",
+    "formula": "min(136,H//3,W//4)>=80",
+    "eligible_count": 82118,
+    "ineligible_count": 665
+  },
+  "counts": {
+    "eligible": 82118,
+    "train": 81927,
+    "monitor": 191
+  },
+  "ordered_ids_sha256": "6b6bb6d5412af23b41bc03879fdd215e37fdb025e10efbb395409235b344509e",
+  "train_order_sha256": "deb23d719b5048f5958f25648124d6056cbd7e7c66649e0d97faae7157a67a12",
+  "monitor_order_sha256": "3f14eed9dafb5379158e642d366758a3db9d25512185323baf45974bd39dcd6c",
+  "metadata_file": {
+    "path": "configs/cohorts/coco_stage3_full_image_v1.csv.gz",
+    "sha256": "7be32d7e955eacdff04880ee3d5d5db24527c41a230c67684f29367076f87542",
+    "rows": 82118,
+    "columns": [
+      "image_id",
+      "relative_path",
+      "image_sha256",
+      "source_height",
+      "source_width",
+      "role",
+      "export_index"
+    ]
+  },
+  "phase14c_training_split_source_sha256": "9a3d82baef14e4c22347b1c9a756c316d74a5c2cd19d472479e741d9cbddb06b",
+  "phase14c_source_teacher_manifest_sha256": "cf0b99b016f7ed1e0c52770b01a4e57d76a823ecab665b12662b8671dc8cac9e",
+  "phase14c_dimension_inventory_sha256": "b9530b83812a965762a3b57d62f63d1a42446c62d68c32270f06227cd3fd4fa2",
+  "phase10b1_fixed_cohort_reference_path": "configs/references/stage3_teacher_quality_references_v1.json",
+  "phase10b1_fixed_cohort_reference_sha256": "9de08276035d2a0e7403d84d4b8a64a079bec83c9c0a1354abf607c9b960d194",
+  "pilot_cohort_counts": {
+    "generation_calibration": 128,
+    "generation_comparison": 384,
+    "retain_calibration_eligible": 126,
+    "retain_calibration_views": 252,
+    "retain_comparison_eligible": 382,
+    "retain_comparison_views": 764,
+    "homography": 64
+  },
+  "teacher_export_order_sha256": "7e07a3d24c06bbd86b73ae1ca2027900f0547503ae2fdf8e07a9f4b85315f6d4"
+}
