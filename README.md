@@ -94,9 +94,9 @@ The weights trained by this project are available under the MIT license from [Gi
 
 | Filename | Purpose | Size (bytes) |
 | --- | --- | ---: |
-| `magicpoint_synth_v1.pth` | Synthetic-shape detector; Stage 2 teacher generation and initialization | 3,799,569 |
-| `magicpoint_coco_v1.pth` | Real-image detector; Stage 3 teacher generation and initialization | 3,799,569 |
-| `superpoint-open_v1.pth` | Keypoint and descriptor extraction; image matching | 5,256,039 |
+| [`magicpoint_synth_v1.pth`](https://github.com/sato33/SuperPoint-Open-PyTorch/releases/download/v0.1.0/magicpoint_synth_v1.pth) | Synthetic-shape detector; Stage 2 teacher generation and initialization | 3,799,569 |
+| [`magicpoint_coco_v1.pth`](https://github.com/sato33/SuperPoint-Open-PyTorch/releases/download/v0.1.0/magicpoint_coco_v1.pth) | Real-image detector; Stage 3 teacher generation and initialization | 3,799,569 |
+| [`superpoint-open_v1.pth`](https://github.com/sato33/SuperPoint-Open-PyTorch/releases/download/v0.1.0/superpoint-open_v1.pth) | Keypoint and descriptor extraction; image matching | 5,256,039 |
 
 ## Quick start
 

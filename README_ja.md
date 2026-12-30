@@ -102,9 +102,9 @@ NVIDIA GPU で実行する場合は、最後に CUDA のバージョンと `True
 
 | ファイル名 | 用途 | サイズ（バイト） |
 | --- | --- | ---: |
-| `magicpoint_synth_v1.pth` | 合成図形の特徴点検出、Stage 2 の教師生成と初期化 | 3,799,569 |
-| `magicpoint_coco_v1.pth` | 実画像の特徴点検出、Stage 3 の教師生成と初期化 | 3,799,569 |
-| `superpoint-open_v1.pth` | 特徴点と記述子の抽出、画像マッチング | 5,256,039 |
+| [`magicpoint_synth_v1.pth`](https://github.com/sato33/SuperPoint-Open-PyTorch/releases/download/v0.1.0/magicpoint_synth_v1.pth) | 合成図形の特徴点検出、Stage 2 の教師生成と初期化 | 3,799,569 |
+| [`magicpoint_coco_v1.pth`](https://github.com/sato33/SuperPoint-Open-PyTorch/releases/download/v0.1.0/magicpoint_coco_v1.pth) | 実画像の特徴点検出、Stage 3 の教師生成と初期化 | 3,799,569 |
+| [`superpoint-open_v1.pth`](https://github.com/sato33/SuperPoint-Open-PyTorch/releases/download/v0.1.0/superpoint-open_v1.pth) | 特徴点と記述子の抽出、画像マッチング | 5,256,039 |
 
 ## クイックスタート
 
