@@ -90,7 +90,7 @@ For an NVIDIA GPU, confirm that the final command prints a CUDA version and `Tru
 
 ## Pretrained models
 
-The project plans to distribute its own trained weights under MIT through GitHub Releases. The release assets are forthcoming. Once they are available, verify the files and save them in `models/` without renaming them. See the [model guide for verification and file formats](models/README.md).
+The weights trained by this project are available under the MIT license from [GitHub Releases (v0.1.0)](https://github.com/sato33/SuperPoint-Open-PyTorch/releases/tag/v0.1.0). Verify the files and save the weights in `models/` without renaming them. See the [model guide for verification and file formats](models/README.md).
 
 | Filename | Purpose | Size (bytes) |
 | --- | --- | ---: |
@@ -135,8 +135,8 @@ Usually, proceed from the final Stage 2 weights to Stage 3. See the [Stage 2 gui
 
 ## License and acknowledgments
 
-Project author: sato33. [Planned public repository](https://github.com/sato33/SuperPoint-Open-PyTorch)
+Project author: sato33. [GitHub repository](https://github.com/sato33/SuperPoint-Open-PyTorch)
 
-The project's own code is under the [MIT License](LICENSE), and its own trained weights are slated for distribution under the [MIT license for weights](models/LICENSE). Code ported from the TensorFlow implementation retains its upstream MIT notice. Code ported from Glue Factory is under Apache License 2.0. The bundled COCO metadata retains the CC BY 4.0 conditions for the COCO-derived portions. The original COCO images have separate terms, as do the photos and demo images. See [third-party attributions and terms](THIRD_PARTY.md) and the [photo and demo-image licenses](examples/images/LICENSE.md).
+The project's own code is under the [MIT License](LICENSE), and its own trained weights are distributed under the [MIT license for weights](models/LICENSE). Code ported from the TensorFlow implementation retains its upstream MIT notice. Code ported from Glue Factory is under Apache License 2.0. The bundled COCO metadata retains the CC BY 4.0 conditions for the COCO-derived portions. The original COCO images have separate terms, as do the photos and demo images. See [third-party attributions and terms](THIRD_PARTY.md) and the [photo and demo-image licenses](examples/images/LICENSE.md).
 
 We thank the authors of the [SuperPoint paper](https://arxiv.org/abs/1712.07629), Rémi Pautrat and Paul-Edouard Sarlin for publishing the TensorFlow implementation, and Glue Factory contributors for publishing homography-generation code.

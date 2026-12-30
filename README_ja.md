@@ -98,7 +98,7 @@ NVIDIA GPU で実行する場合は、最後に CUDA のバージョンと `True
 
 ## 学習済みモデル
 
-本プロジェクトで学習したウェイトは、MIT ライセンスで GitHub Releases から配布する予定です。配布ファイルは準備中です。公開後は取得したファイルを検証し、名前を変えずに `models/` に保存してください。[検証手順とファイル形式](models/README_ja.md)
+本プロジェクトで学習したウェイトは、[GitHub Releases (v0.1.0)](https://github.com/sato33/SuperPoint-Open-PyTorch/releases/tag/v0.1.0) から MIT ライセンスでダウンロードできます。取得したファイルを検証し、ウェイトの名前を変えずに `models/` に保存してください。[検証手順とファイル形式](models/README_ja.md)
 
 | ファイル名 | 用途 | サイズ（バイト） |
 | --- | --- | ---: |
@@ -143,8 +143,8 @@ Linux と CUDA を使い、Synthetic Shapes と COCO train2014 で順に学習�
 
 ## ライセンスと謝辞
 
-プロジェクトの作者は sato33 です。[公開予定リポジトリ](https://github.com/sato33/SuperPoint-Open-PyTorch)
+プロジェクトの作者は sato33 です。[GitHubリポジトリ](https://github.com/sato33/SuperPoint-Open-PyTorch)
 
-本プロジェクト独自のコードは [MIT ライセンス](LICENSE) で公開し、独自に学習したウェイトは [ウェイト用 MIT ライセンス](models/LICENSE) で配布する方針です。TensorFlow 版からの移植部分は上流の MIT 表示を保持し、Glue Factory からの移植部分には Apache License 2.0 が適用されます。同梱する COCO 由来のメタデータには CC BY 4.0 の条件を維持します。COCO の元画像と、作例の写真・デモ画像にはそれぞれ別の利用条件があります。[第三者への帰属と利用条件](THIRD_PARTY.md) · [写真とデモ画像のライセンス](examples/images/LICENSE.md)
+本プロジェクト独自のコードは [MIT ライセンス](LICENSE) で公開し、独自に学習したウェイトは [ウェイト用 MIT ライセンス](models/LICENSE) で配布しています。TensorFlow 版からの移植部分は上流の MIT 表示を保持し、Glue Factory からの移植部分には Apache License 2.0 が適用されます。同梱する COCO 由来のメタデータには CC BY 4.0 の条件を維持します。COCO の元画像と、作例の写真・デモ画像にはそれぞれ別の利用条件があります。[第三者への帰属と利用条件](THIRD_PARTY.md) · [写真とデモ画像のライセンス](examples/images/LICENSE.md)
 
 [SuperPoint 原論文](https://arxiv.org/abs/1712.07629)の著者の皆さん、TensorFlow 版を公開してくださった Rémi Pautrat 氏と Paul-Edouard Sarlin 氏、ホモグラフィ生成の実装を公開してくださった Glue Factory の開発者の皆さんに感謝します。
